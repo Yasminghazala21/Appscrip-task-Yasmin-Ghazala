@@ -1,0 +1,246 @@
+.main-container {
+  flex: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== DESKTOP FILTER BAR ===== */
+.filter-bar-desktop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  gap: 20px;
+}
+
+.filter-bar-mobile {
+  display: none;
+}
+
+.filter-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.item-count {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-color);
+}
+
+.filter-toggle {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-color);
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s;
+  padding: 0;
+}
+
+.filter-toggle:hover {
+  opacity: 0.7;
+}
+
+.sort-select {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: transparent;
+  cursor: pointer;
+  min-width: 200px;
+  transition: all 0.2s;
+  color: var(--text-color);
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/csvg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0px center;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5em;
+}
+
+.sort-select:hover {
+  opacity: 0.8;
+}
+
+.sort-select option {
+  background-color: white;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.content-wrapper {
+  display: flex;
+  gap: 0;
+  position: relative;
+}
+
+/* Desktop: Filter on left, products on right */
+.content-wrapper > *:first-child {
+  flex-shrink: 0;
+}
+
+.content-wrapper > *:last-child {
+  flex: 1;
+}
+
+/* ===== TABLET (1024px and below) ===== */
+@media (max-width: 1024px) {
+  .filter-bar-desktop {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+
+  .filter-bar-left {
+    gap: 16px;
+  }
+
+  .sort-select {
+    min-width: auto;
+    flex: 1;
+  }
+}
+
+/* ===== MOBILE (768px and below) ===== */
+@media (max-width: 768px) {
+  /* Hide desktop filter bar on mobile */
+  .filter-bar-desktop {
+    display: none;
+  }
+
+  /* Show mobile filter bar */
+  .filter-bar-mobile {
+    display: flex;
+    gap: 0;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    background: white;
+  }
+
+  .mobile-filter-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-right: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+    color: var(--text-color);
+  }
+
+  /* Active state for filter button */
+  .mobile-filter-btn.active {
+    background: #f0f0f0;
+    font-weight: 700;
+  }
+
+  .mobile-filter-btn:hover {
+    background: #f9f9f9;
+  }
+
+  .mobile-filter-btn:active {
+    background: #f0f0f0;
+  }
+
+  .mobile-sort-select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-color);
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/csvg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1.2em 1.2em;
+    padding-right: 2em;
+  }
+
+  /* Mobile: Stack filter and products vertically */
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+  /* Mobile: Filter appears above products when filter is open */
+  .content-wrapper.filter-open {
+    flex-direction: column;
+  }
+
+  .content-wrapper.filter-open > *:first-child {
+    /* Filter sidebar - shown above products */
+    display: block !important;
+    width: 100%;
+    order: 1;
+    padding: 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    background: #fafafa;
+    flex-shrink: 0;
+  }
+
+  .content-wrapper.filter-open > *:last-child {
+    /* Products - shown below filter */
+    display: block !important;
+    width: 100%;
+    order: 2;
+    flex: 1;
+  }
+
+  /* Mobile: Products shown, filter hidden */
+  .content-wrapper.filter-closed > *:first-child {
+    /* Filter sidebar hidden */
+    display: none !important;
+  }
+
+  .content-wrapper.filter-closed > *:last-child {
+    /* Products shown full width */
+    display: block !important;
+    width: 100%;
+    flex: 1;
+  }
+
+  /* Ensure products always show on mobile */
+  .content-wrapper > *:last-child {
+    display: block !important;
+  }
+}
+
+/* ===== VERY SMALL MOBILE (480px) ===== */
+@media (max-width: 480px) {
+  .filter-bar-mobile {
+    padding: 10px;
+    gap: 0;
+  }
+
+  .mobile-filter-btn,
+  .mobile-sort-select {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .item-count {
+    font-size: 13px;
+  }
+
+  .filter-toggle {
+    font-size: 12px;
+  }
+
+  .content-wrapper.filter-open > *:first-child {
+    padding: 12px;
+  }
+}
