@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/appscrip-task-yasmin-ghazala/static/css/main.bd311484.css",
+    "main.js": "/appscrip-task-yasmin-ghazala/static/js/main.8b5f65c5.js",
+    "index.html": "/appscrip-task-yasmin-ghazala/index.html",
+    "main.bd311484.css.map": "/appscrip-task-yasmin-ghazala/static/css/main.bd311484.css.map",
+    "main.8b5f65c5.js.map": "/appscrip-task-yasmin-ghazala/static/js/main.8b5f65c5.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bd311484.css",
+    "static/js/main.8b5f65c5.js"
+  ]
+}
